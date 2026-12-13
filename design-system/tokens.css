@@ -1,0 +1,23 @@
+:root {
+  --color-primary: rgb(251, 203, 0);
+  --color-secondary: rgba(0, 0, 0, 0);
+  --font-heading: Lexend;
+  --font-body: Lexend;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-3: 5px;
+  --space-4: 6px;
+  --space-5: 8px;
+  --space-6: 16px;
+  --space-7: 17.43px;
+  --space-8: 22px;
+  --space-9: 24px;
+  --space-10: 25px;
+  --space-11: 26px;
+  --space-12: 32px;
+  --space-13: 40px;
+  --space-14: 46px;
+  --space-15: 47px;
+  --space-16: 80px;
+  --space-17: 85px;
+}
