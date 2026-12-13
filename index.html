@@ -9,9 +9,10 @@
 :root{
   --lin:#ebe1cb; --papier:#fdfaf3; --encre:#26313d;
   --or:#96762c; --perle:#c2a04a; --ligne:#dcd1b8; --sourd:#6f6656;
+  --ease-out:cubic-bezier(.23,1,.32,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
 body{
   font-family:Georgia,'Times New Roman',serif;
   background:var(--lin);color:var(--encre);
@@ -41,8 +42,13 @@ a:focus-visible{outline:2px solid var(--or);outline-offset:2px;border-radius:2px
 .hero .sub{color:var(--sourd);font-style:italic;margin:.9rem 0 0;font-size:1.12rem}
 .hero p.lead{max-width:43rem;margin:0 auto;line-height:1.7;font-size:1.04rem;text-align:left}
 .cta{display:inline-block;margin-top:1.6rem;background:var(--or);color:#fff;text-decoration:none;
-  padding:.75rem 2.2rem;border-radius:2rem;letter-spacing:.04em;font-size:1.03rem}
+  padding:.75rem 2.2rem;border-radius:2rem;letter-spacing:.04em;font-size:1.03rem;
+  transition:background-color 160ms var(--ease-out),transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out)}
 .cta:hover{background:#7c6123}
+.cta:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  .cta:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(150,118,44,.30)}
+}
 .toc{max-width:800px;margin:2.6rem auto 3.6rem;padding:0 1.2rem}
 .toc h2{font-weight:500;font-variant:small-caps;letter-spacing:.14em;text-align:center;
   color:var(--or);font-size:1.32rem;margin-bottom:0}
@@ -51,9 +57,14 @@ a:focus-visible{outline:2px solid var(--or);outline-offset:2px;border-radius:2px
 @media(max-width:640px){.toc ol{columns:1}}
 .toc li{padding:.55rem .1rem;break-inside:avoid;border-bottom:1px dotted var(--ligne)}
 .toc a{text-decoration:none;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
-.toc .t{color:var(--encre)}
+.toc .t{color:var(--encre);transition:color 150ms var(--ease-out)}
 .toc a:hover .t{color:var(--or);text-decoration:underline}
-.toc .p{color:var(--or);font-size:.85rem;font-variant:small-caps;letter-spacing:.05em;white-space:nowrap}
+.toc a:active .t{color:var(--or)}
+.toc .p{color:var(--or);font-size:.85rem;font-variant:small-caps;letter-spacing:.05em;white-space:nowrap;
+  transition:transform 160ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  .toc a:hover .p{transform:translateX(3px)}
+}
 .toc .hook{font-size:.86rem;font-style:italic;color:var(--sourd);margin-top:.2rem;line-height:1.45}
 
 /* ---------- pages du livret ---------- */
@@ -75,7 +86,8 @@ a:focus-visible{outline:2px solid var(--or);outline-offset:2px;border-radius:2px
   text-align:center;color:var(--sourd);font-size:.88rem;margin-top:.75rem;
   font-variant:small-caps;letter-spacing:.1em;
 }
-.pagenum a{color:var(--sourd);text-decoration:none;font-size:.78rem;margin-left:.5rem}
+.pagenum a{color:var(--sourd);text-decoration:none;font-size:.78rem;margin-left:.5rem;
+  transition:color 150ms var(--ease-out)}
 .pagenum a:hover{color:var(--or)}
 .chapter-tag{
   display:inline-block;margin:0 auto .9rem;color:var(--or);
@@ -84,6 +96,24 @@ a:focus-visible{outline:2px solid var(--or);outline-offset:2px;border-radius:2px
 }
 footer{max-width:880px;margin:0 auto;padding:1.6rem 1.2rem 3rem;text-align:center;color:var(--sourd);font-size:.9rem}
 footer .perles{width:140px;margin:0 auto 1.3rem}
+
+/* ---------- entrées animées (désactivées si mouvement réduit) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .hero > *{animation:monte .6s var(--ease-out) backwards}
+  .hero > :nth-child(1){animation-delay:.05s}
+  .hero > :nth-child(2){animation-delay:.12s}
+  .hero > :nth-child(3){animation-delay:.19s}
+  .hero > :nth-child(4){animation-delay:.26s}
+  .hero > :nth-child(5){animation-delay:.33s}
+}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}}
+
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .sheet{animation:apparait linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  }
+}
+@keyframes apparait{from{opacity:0;transform:translateY(20px)}}
 </style>
 </head>
 <body>
